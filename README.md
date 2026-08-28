@@ -24,6 +24,37 @@ Every skill enforces the same three rules:
 | **threat-model** | STRIDE model of a system, including prompt injection and excessive agency for AI components |
 | **finops-review** | Cost work in the right order — visibility, then waste, then rightsizing, then commitments |
 
+## What the output looks like
+
+Abridged from a `terraform-security-review` run:
+
+```
+## IaC Security Review — platform/network
+
+| # | Severity | Finding                                        | Location            |
+|---|----------|------------------------------------------------|---------------------|
+| 1 | Critical | Storage account allows public blob access      | storage.tf:34       |
+| 2 | High     | NSG allows 0.0.0.0/0 on 3389                   | nsg.tf:71           |
+| 3 | High     | Service principal holds Contributor at sub scope| rbac.tf:12          |
+| 4 | Medium   | No diagnostic settings on the key vault        | keyvault.tf:8       |
+
+1. Storage account allows public blob access — Critical
+   `allow_blob_public_access = true` (storage.tf:34), and the container ACL is
+   `container`. Anything written here is world-readable with no credential.
+   Blast radius: every consumer of this account, including the diagnostics sink.
+   Fix:
+       allow_blob_public_access = false
+   Then add a private endpoint and set `public_network_access_enabled = false`.
+
+### Clean
+- Encryption at rest with CMK, correctly scoped (storage.tf:41)
+- Remote state encrypted, versioned and lock-enabled (backend.tf)
+
+### Not verifiable from code
+- Whether the break-glass accounts are excluded from conditional access
+- Actual effective permissions after inherited role assignments
+```
+
 ## Install
 
 ### Claude Code
