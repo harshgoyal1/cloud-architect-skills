@@ -92,6 +92,12 @@ No proprietary, client or employer material.
 - An assistant can be confidently wrong. Every finding cites evidence precisely so you can
   check it. Check it.
 
+## Related
+
+- [audit-truth](https://github.com/harshgoyal1/audit-truth) — `threat-model` here covers what could go
+  wrong with an agent; Audit Truth covers whether you could prove what did.
+- [ground-truth](https://github.com/harshgoyal1/ground-truth) — the same evidence-first stance, pointed at yourself.
+
 ## Contributing
 
 Useful additions: GCP and OCI specifics, sector overlays (PCI, HIPAA, NESA/UAE IA, ADHICS),
